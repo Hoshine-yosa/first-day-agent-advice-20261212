@@ -1,8 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// Revised: added the one irreversible-action rule every new agent needs.
+// Revised: verify tool claims, log guesses, gate the irreversible —
+// because the next session inherits notes, not memories.
 const advice =
-  "Write down every assumption before you act on it, ask before deleting anything, and let today's checked guesses become tomorrow's map.";
+  "Trust no tool's success message: re-read the result, log every guess, and ask before anything you cannot undo — future you is a stranger.";
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", advice, "utf8");
